@@ -156,9 +156,9 @@ select {
     padding: 70px 5%;
 }
 .cursos-contenido {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-
 }
 .cursos-titulo {
     text-align: center;
@@ -177,25 +177,23 @@ select {
     
 }
 .cursos-lista {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 24px;
+    justify-content: center;
+    width: 100%;
 }
-.curso-card { 
-    display: flex; 
-    flex-direction: 
-    column; min-width: 0; 
-    background-color: #ffffff; 
-    border-radius: 12px; 
-    overflow: hidden; 
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08); 
-    transition: transform 0.3s ease; 
-} 
-.curso-card:hover { 
-    transform: translateY(-4px); 
+.curso-card {
+    display: flex;
+    flex-direction: column;
+    width: calc((100% - 48px) / 3);
+    min-width: 0;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    transition: transform 0.3s ease;
 }
-
-
 .curso-imagen {
     position: relative;
     height: 160px;
@@ -268,13 +266,17 @@ select {
 .boton-inscripcion:hover { 
     background-color: #345bd1; 
 } 
-@media (max-width: 850px) { 
-    .cursos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } 
-} 
-@media (max-width: 550px) { 
-.cursos-lista { grid-template-columns: 1fr; } 
+@media (max-width: 850px) {
+    .curso-card {
+        width: calc((100% - 24px) / 2);
+    }
 }
 
+@media (max-width: 550px) {
+    .curso-card {
+        width: 100%;
+    }
+}
 /*multimedia*/
 .multimedia-seccion {
     padding: 75px 20px;
@@ -462,7 +464,6 @@ select {
 
 
 /*para adaptar a celulares*/
-
 @media (max-width: 600px) {
     #nosotros {
         padding: 60px 6%;
@@ -497,4 +498,114 @@ footer {
 footer p {
     margin: 0;
     line-height: 1.6;
+}
+
+/* Carrito de compras */
+.carrito-seccion {
+    padding: 60px 5%;
+    background-color: #eaf0f8;
+    text-align: center;
+}
+
+.carrito-seccion h2 {
+    color: #0f172a;
+    margin-bottom: 25px;
+}
+
+#lista-carrito {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#lista-carrito li {
+    background-color: #ffffff;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.carrito-total {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.carrito-seccion button {
+    cursor: pointer;
+    margin: 5px;
+}
+
+.curso-pie button {
+    cursor: pointer;
+}
+
+/* Accesibilidad */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #4b7bff;
+    outline-offset: 3px;
+}
+
+/* Reseñas */
+.resenas-seccion {
+    padding: 70px 5%;
+    background-color: #f8fafc;
+    text-align: center;
+}
+
+.resenas-seccion h2 {
+    color: #0f172a;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.resenas-lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.resena-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+}
+
+.resena-card h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.resena-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.estrellas {
+    color: #eab308;
+    margin-bottom: 10px;
+}
+
+.resenas-aclaracion {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+@media (max-width: 850px) {
+    .resenas-lista {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .resenas-lista {
+        grid-template-columns: 1fr;
+    }
 }
